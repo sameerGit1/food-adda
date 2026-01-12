@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Payment 💳</h1>
+
+<div class="login-box">
+    <h3>Select Payment Method</h3>
+
+    <button onclick="pay()">UPI</button>
+    <button onclick="pay()">Credit / Debit Card</button>
+    <button onclick="pay()">Cash on Delivery</button>
+</div>
+
+<script>
+function pay() {
+    alert("Payment Successful 🎉 Order Placed!");
+    localStorage.removeItem("cart");
+    window.location.href = "customer.html";
+}
+</script>
+
+</body>
+</html>

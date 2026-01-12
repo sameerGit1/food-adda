@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan Hotel QR</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<h1>Scan Hotel QR 📷</h1>
+
+<div id="reader" style="width:300px; margin:auto;"></div>
+
+<script>
+function onScanSuccess(decodedText) {
+    // decodedText = hotel name
+    window.location.href = "rate.html?hotel=" + encodeURIComponent(decodedText);
+}
+
+const scanner = new Html5Qrcode("reader");
+scanner.start(
+    { facingMode: "environment" },
+    { fps: 10, qrbox: 250 },
+    onScanSuccess
+);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rate Hotel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 id="hotelName"></h1>
+
+<div class="login-box">
+    <h3>Give Rating</h3>
+
+    <div id="stars">
+        <span onclick="rate(1)">⭐</span>
+        <span onclick="rate(2)">⭐</span>
+        <span onclick="rate(3)">⭐</span>
+        <span onclick="rate(4)">⭐</span>
+        <span onclick="rate(5)">⭐</span>
+    </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const hotel = params.get("hotel");
+
+document.getElementById("hotelName").innerText = hotel;
+
+function rate(value) {
+    let ratings = JSON.parse(localStorage.getItem("ratings")) || {};
+    ratings[hotel] = value;
+    localStorage.setItem("ratings", JSON.stringify(ratings));
+
+    alert("Thanks! Rating submitted ⭐");
+    window.location.href = "customer.html";
+}
+</script>
+
+</body>
+</html>

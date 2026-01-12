@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vendor Login | Food Adda</title>
+</head>
+<body>
+
+  <h2>Vendor Login</h2>
+
+  <input type="email" id="email" placeholder="Email"><br><br>
+  <input type="password" id="password" placeholder="Password"><br><br>
+
+  <button onclick="login()">Login</button>
+
+  <p id="message"></p>
+
+  <script>
+    async function login() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+
+      try {
+        const res = await fetch("http://localhost:5000/api/auth/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          // ✅ SAVE VENDOR DATA
+          localStorage.setItem("vendor", JSON.stringify(data.vendor));
+
+          // ✅ REDIRECT TO DASHBOARD
+          window.location.href = "vendor-dashboard.html";
+        } else {
+          message.innerText = data.message || "Login failed";
+        }
+
+      } catch (err) {
+        message.innerText = "Server not reachable";
+      }
+    }
+  </script>
+
+</body>
+</html>

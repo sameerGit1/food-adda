@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vendor Dashboard | Food Adda</title>
+  <link rel="stylesheet" href="customer.css">
+</head>
+<body>
+
+<h1>🏪 Vendor Dashboard</h1>
+
+<div class="login-box">
+
+  <h2>Restaurant Details</h2>
+
+  <input
+    type="text"
+    id="restaurantName"
+    placeholder="Restaurant Name"
+  />
+
+  <input
+    type="text"
+    id="restaurantAddress"
+    placeholder="Restaurant Address"
+  />
+
+  <input
+    type="text"
+    id="restaurantCity"
+    placeholder="City"
+  />
+
+  <button id="saveRestaurant">
+    Save Restaurant
+  </button>
+
+  <hr>
+
+  <button onclick="generateQR()">
+    📱 Generate Review QR
+  </button>
+
+</div>
+
+<br>
+
+<div id="qrBox" style="text-align:center;"></div>
+
+<br>
+
+<div style="text-align:center;">
+  <button onclick="logoutVendor()" class="logout">
+    Logout
+  </button>
+</div>
+
+<script src="vendor-dashboard.js"></script>
+</body>
+</html>

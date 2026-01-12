@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vendor Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Vendor Dashboard 🏪</h1>
+
+<div class="login-box">
+    <input type="text" id="hotelName" placeholder="Hotel / Restaurant Name">
+    <input type="text" id="foodName" placeholder="Food Name">
+    <input type="number" id="foodPrice" placeholder="Price">
+    <input type="file" id="foodImage" accept="image/*">
+
+    <button onclick="addFood()">Add Food</button>
+</div>
+
+<div id="foodList" class="food-grid"></div>
+
+<h1>Customer Orders 📦</h1>
+<div id="orderList" class="food-grid"></div>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+<script src="vendor.js"></script>
+<script src="orders.js"></script>
+</body>
+</html>

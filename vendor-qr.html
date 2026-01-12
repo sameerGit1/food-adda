@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Hotel QR</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+<body>
+
+<h1>Hotel QR Generator 🏨📱</h1>
+
+<div class="login-box">
+    <input type="text" id="hotelName" placeholder="Enter Hotel Name">
+    <input type="text" id="baseUrl" placeholder="Enter App URL (example below)">
+    <small>Example: https://yourname.github.io/food-adda/</small>
+
+    <button onclick="generateQR()">Generate QR</button>
+
+    <div id="qrcode" style="margin-top:20px;"></div>
+</div>
+
+<script>
+function generateQR() {
+    const hotel = document.getElementById("hotelName").value.trim();
+    const baseUrl = document.getElementById("baseUrl").value.trim();
+
+    if (!hotel || !baseUrl) {
+        alert("Please enter hotel name and app URL");
+        return;
+    }
+
+    const url = baseUrl + "rate.html?hotel=" + encodeURIComponent(hotel);
+
+    document.getElementById("qrcode").innerHTML = "";
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: url,
+        width: 220,
+        height: 220
+    });
+}
+</script>
+
+</body>
+</html>
